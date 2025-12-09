@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untukmu, Cintaku</title>
+    <!-- Memuat Tailwind CSS untuk styling modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Menggunakan font Inter sebagai default */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7e6e6; /* Warna latar belakang merah muda lembut */
+            transition: background-color 0.5s;
+        }
+        .love-container {
+            /* Efek bayangan lembut dan sudut membulat */
+            box-shadow: 0 10px 25px rgba(255, 100, 150, 0.3);
+            background: white;
+        }
+        .heart-icon {
+            /* Animasi detak jantung */
+            animation: beat 1.5s infinite ease-in-out;
+            color: #ff69b4; /* Warna merah muda cinta */
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .message-box {
+            background-color: #fff0f5; /* Light pink background for message */
+            border-left: 5px solid #ff69b4;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Kontainer Utama -->
+    <div id="main-card" class="love-container max-w-lg w-full p-8 md:p-10 rounded-3xl text-center transition-all duration-500 transform scale-100 hover:scale-[1.02]">
+        
+        <!-- Ikon Hati -->
+        <div class="heart-icon text-7xl mb-4">
+            ❤️
+        </div>
+
+        <!-- Judul/Pesan Utama -->
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            Untukmu, Segala-galanya Bagiku
+        </h1>
+        
+        <!-- Kotak Pesan Manis -->
+        <div id="main-message" class="message-box p-4 rounded-lg mb-6 text-gray-600 italic">
+            "Setiap detik yang kuhabiskan bersamamu adalah halaman favoritku dalam buku kehidupanku."
+        </div>
+
+        <!-- Tombol Interaktif -->
+        <button id="love-button" class="
+            w-full py-3 px-4 rounded-xl 
+            text-white font-semibold 
+            bg-gradient-to-r from-pink-500 to-red-500 
+            hover:from-pink-600 hover:to-red-600 
+            transition duration-300 ease-in-out 
+            shadow-lg hover:shadow-xl
+            active:scale-95
+        ">
+            Sentuh Ini Jika Kamu Merasakan Hal yang Sama
+        </button>
+        
+        <!-- Pesan Tersembunyi Setelah Diklik -->
+        <p id="secret-message" class="mt-6 text-xl text-pink-600 font-bold hidden transition-opacity duration-500 opacity-0">
+            Aku sudah tahu! Kamu adalah yang terbaik! ✨
+        </p>
+
+    </div>
+
+    <script>
+        const loveButton = document.getElementById('love-button');
+        const secretMessage = document.getElementById('secret-message');
+        const mainCard = document.getElementById('main-card');
+        const mainMessage = document.getElementById('main-message');
+        const body = document.body;
+
+        const messages = [
+            "Kamu adalah alasan aku tersenyum setiap hari. Serius!",
+            "Semua bintang di langit tidak bisa menandingi kilau matamu.",
+            "Bahkan kopi pagiku tidak semanis senyumanmu.",
+            "Aku adalah budak cintamu, dan aku bangga akan hal itu. 💖",
+            "Mencintaimu adalah hal termudah dan terbaik yang pernah kulakukan."
+        ];
+
+        let clickCount = 0;
+
+        // Fungsi untuk mengganti pesan dan menambah efek
+        function handleLoveClick() {
+            clickCount++;
+
+            // 1. Tampilkan Pesan Rahasia
+            if (secretMessage.classList.contains('hidden')) {
+                secretMessage.classList.remove('hidden');
+                setTimeout(() => {
+                    secretMessage.classList.add('opacity-100');
+                }, 10);
+            }
+
+            // 2. Ganti Teks Tombol & Pesan Utama
+            loveButton.textContent = `Kamu sudah klik ${clickCount} kali! Bukti cintaku tak terbatas.`;
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            mainMessage.textContent = `"${randomMessage}"`;
+
+            // 3. Efek Visual Tambahan (Ganti warna latar belakang)
+            if (clickCount % 3 === 0) {
+                // Ganti ke warna yang berbeda setiap 3 kali klik
+                const colors = ['#ffe0f0', '#f0eaff', '#e6f7e6'];
+                const currentColor = body.style.backgroundColor;
+                const newColor = colors.find(color => color !== currentColor) || colors[0];
+                body.style.backgroundColor = newColor;
+
+                // Tambah efek getaran card
+                mainCard.classList.add('animate-shake');
+                setTimeout(() => {
+                    mainCard.classList.remove('animate-shake');
+                }, 500);
+            }
+        }
+
+        // Tambahkan event listener ke tombol
+        loveButton.addEventListener('click', handleLoveClick);
+        
+        // Define shake animation for Tailwind JIT (or custom CSS)
+        // Since we are using an external Tailwind script, we must use custom CSS for complex animations like shake
+        const styleSheet = document.createElement('style');
+        styleSheet.type = 'text/css';
+        styleSheet.innerText = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                20%, 60% { transform: translateX(-6px) rotate(0.5deg); }
+                40%, 80% { transform: translateX(6px) rotate(-0.5deg); }
+            }
+            .animate-shake {
+                animation: shake 0.5s;
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+
+    </script>
+</body>
+</html>
